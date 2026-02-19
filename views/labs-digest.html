@@ -1,0 +1,51 @@
+<section class="row">
+  <div class="card" style="flex: 2;">
+    <h2>Digest Lab</h2>
+
+    <div class="card">
+      <div class="muted">Filter text:</div>
+      <input type="text" ng-model="filterText" placeholder="Type to filter names..." />
+      <div class="muted">Uppercase binding: <b>{{ filterText | uppercase }}</b></div>
+    </div>
+
+    <br />
+
+    <div class="card">
+      <h3>List</h3>
+      <ul>
+        <li ng-repeat="n in namesExample | filter:filterText | orderBy:'country' track by $index">
+          {{ n.name }} - {{ n.country }}
+        </li>
+      </ul>
+    </div>
+
+    <br />
+
+    <div class="card">
+      <h3>Add (ng-click triggers digest)</h3>
+      Name<br />
+      <input type="text" ng-model="newName.name" />
+      <br />Country<br />
+      <input type="text" ng-model="newName.country" />
+      <br />
+      <button ng-click="addName()">Add name</button>
+    </div>
+
+    <br />
+
+    <div class="card">
+      <h3>Digest trigger scenarios</h3>
+      <button ng-click="simulateAsyncInsideAngular()">$timeout (works)</button>
+      <button ng-click="simulateAsyncOutsideAngular()">setTimeout (breaks)</button>
+      <button ng-click="fixOutsideAngular()">Fix: $evalAsync</button>
+    </div>
+  </div>
+
+  <div class="card" style="flex: 1;">
+    <h2>Debug Panel</h2>
+    <div><b>$$phase:</b> <code>{{ getPhase() }}</code></div>
+    <div><b>Digest count:</b> <code>{{ debug.digestCount }}</code></div>
+    <div><b>Watchers (approx):</b> <code>{{ getWatcherCount() }}</code></div>
+    <div><b>Last mark:</b> <code>{{ debug.lastMark }}</code></div>
+  </div>
+</section>

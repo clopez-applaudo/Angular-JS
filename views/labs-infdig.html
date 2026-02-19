@@ -1,0 +1,51 @@
+<section class="row">
+  <div class="card" style="flex: 2;">
+    <h2>Infdig Lab — 10 digest iterations</h2>
+    <p class="muted">
+      These buttons intentionally create unstable digest loops. If you hit an error, that is the lesson.
+      Use <b>Reset</b>.
+    </p>
+
+    <div class="card">
+      <h3>Self-mutating watch</h3>
+      <button ng-click="startSelfMutatingWatch()">Start (BAD)</button>
+      <button ng-click="startSelfMutatingWatchFixed()">Start (OK)</button>
+      <div class="muted">Counter: <code>{{ lab.counter }}</code></div>
+    </div>
+
+    <br />
+
+    <div class="card">
+      <h3>New object in template</h3>
+      <button ng-click="toggleTemplateComputed(true)">Show computed</button>
+      <button ng-click="toggleTemplateComputed(false)">Hide computed</button>
+
+      <div ng-if="lab.showComputedInTemplate">
+        <p><b>BAD:</b> <code>{{ badComputed() }}</code></p>
+        <p><b>GOOD:</b> <code>{{ goodComputed() }}</code></p>
+      </div>
+    </div>
+
+    <br />
+
+    <div class="card">
+      <h3>Ping-pong watchers</h3>
+      <button ng-click="startPingPong()">Start (BAD)</button>
+      <button ng-click="startPingPongFixed()">Start (OK)</button>
+      <div class="muted">
+        a: <code>{{ lab.a }}</code> &nbsp; b: <code>{{ lab.b }}</code>
+      </div>
+    </div>
+
+    <br />
+    <button ng-click="resetLab()">Reset lab</button>
+  </div>
+
+  <div class="card" style="flex: 1;">
+    <h2>Debug Panel</h2>
+    <div><b>$$phase:</b> <code>{{ getPhase() }}</code></div>
+    <div><b>Digest count:</b> <code>{{ debug.digestCount }}</code></div>
+    <div><b>Watchers (approx):</b> <code>{{ getWatcherCount() }}</code></div>
+    <div><b>Last mark:</b> <code>{{ debug.lastMark }}</code></div>
+  </div>
+</section>

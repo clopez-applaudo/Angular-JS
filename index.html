@@ -17,10 +17,12 @@
   </head>
   <body>
     <div class="nav card">
-      <a href="#!/">View 1</a>
-      <a href="#!/view2">View 2</a>
-      <span class="muted">| Digest Playground</span>
+      <a href="#!/labs">Labs Menu</a>
+      <a href="#!/labs/digest">Digest Lab</a>
+      <a href="#!/labs/infdig">Infdig Lab</a>
+      <a href="#!/labs/perf">Performance Lab</a>
     </div>
+
 
     <ng-view></ng-view>
 
@@ -30,7 +32,10 @@
     <script src="app.js"></script>
     <script src="services/nameStore.js"></script>
     <script src="services/debugDigest.js"></script>
-    <script src="controllers/exampleController.js"></script>
     <script src="controllers/view2Controller.js"></script>
+    <script src="controllers/labsMenuController.js"></script>
+    <script src="controllers/digestLabController.js"></script>
+    <script src="controllers/infdigLabController.js"></script>
+    <script src="controllers/prefLabController.js"></script>
   </body>
 </html>

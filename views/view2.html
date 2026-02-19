@@ -1,4 +1,40 @@
 <section class="card">
-  <h2>{{ message }}</h2>
-  <p class="muted">This view is intentionally simple.</p>
+  <h2>{{ title }}</h2>
+  <p class="muted">
+    Pick a lab. Each one isolates a common real-world AngularJS debugging pattern.
+  </p>
+
+  <div class="card">
+    <h3>Digest Lab</h3>
+    <p class="muted">
+      Learn what triggers digest, how to detect when digest is not running, and how to bridge external callbacks.
+    </p>
+    <a href="#!/labs/digest">Open Digest Lab</a>
+  </div>
+
+  <br />
+
+  <div class="card">
+    <h3>Infdig Lab (10 iterations)</h3>
+    <p class="muted">
+      Intentionally trigger <code>10 $digest() iterations reached</code> and learn the common causes and fixes.
+    </p>
+    <a href="#!/labs/infdig">Open Infdig Lab</a>
+  </div>
+
+  <br />
+
+  <div class="card">
+    <h3>Performance Lab</h3>
+    <p class="muted">
+      Understand watcher pressure, ng-repeat cost, <code>track by</code>, and why template functions are dangerous.
+    </p>
+    <a href="#!/labs/perf">Open Performance Lab</a>
+  </div>
+
+  <hr />
+
+  <div class="muted">
+    <b>Last digest mark:</b> <code>{{ debug.lastMark }}</code>
+  </div>
 </section>

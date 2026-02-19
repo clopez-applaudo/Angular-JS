@@ -1,0 +1,65 @@
+<section class="row">
+  <div class="card" style="flex: 2;">
+    <h2>Performance Lab</h2>
+
+    <div class="card">
+      <div>
+        Items:
+        <input type="number" ng-model="perf.itemCount" min="10" max="5000" />
+        <button ng-click="regenerate()">Regenerate</button>
+      </div>
+
+      <div style="margin-top: 8px;">
+        <label>
+          <input type="checkbox" ng-model="perf.useTrackBy" />
+          Use <code>track by item.id</code>
+        </label>
+        <br />
+        <label>
+          <input type="checkbox" ng-model="perf.useTemplateFunction" />
+          Use expensive template function (BAD)
+        </label>
+      </div>
+
+      <div style="margin-top: 8px;">
+        Filter:
+        <input type="text" ng-model="perf.filterText" placeholder="Try typing..." />
+      </div>
+    </div>
+
+    <br />
+
+    <div class="card">
+      <h3>List</h3>
+
+      <!-- With track by -->
+      <ul ng-if="perf.useTrackBy">
+        <li ng-repeat="it in perf.items | filter:perf.filterText track by it.id">
+          <span ng-if="!perf.useTemplateFunction">{{ it.name }} (g{{ it.group }})</span>
+          <span ng-if="perf.useTemplateFunction">{{ expensiveLabel(it) }} (g{{ it.group }})</span>
+        </li>
+      </ul>
+
+      <!-- Without track by -->
+      <ul ng-if="!perf.useTrackBy">
+        <li ng-repeat="it in perf.items | filter:perf.filterText">
+          <span ng-if="!perf.useTemplateFunction">{{ it.name }} (g{{ it.group }})</span>
+          <span ng-if="perf.useTemplateFunction">{{ expensiveLabel(it) }} (g{{ it.group }})</span>
+        </li>
+      </ul>
+
+      <p class="muted">
+        Toggle <code>Use expensive template function</code> and watch CPU / lag.
+        Template functions run during digest; this is a very common performance trap.
+      </p>
+    </div>
+  </div>
+
+  <div class="card" style="flex: 1;">
+    <h2>Debug Panel</h2>
+    <div><b>$$phase:</b> <code>{{ getPhase() }}</code></div>
+    <div><b>Digest count:</b> <code>{{ debug.digestCount }}</code></div>
+    <div><b>Watchers (approx):</b> <code>{{ getWatcherCount() }}</code></div>
+    <div><b>Last mark:</b> <code>{{ debug.lastMark }}</code></div>
+  </div>
+</section>
