@@ -1,82 +1,63 @@
-<section class="row">
-  <div class="card" style="flex: 2;">
-    <h2>View 1 — Names + Digest Scenarios</h2>
+<br />
 
-    <div class="card">
-      <div><span class="muted">Filter text:</span></div>
-      <input type="text" ng-model="filterText" placeholder="Type to filter names..." />
-      <div class="muted">
-        Rendered as uppercase (binding): <b>{{ filterText | uppercase }}</b>
-      </div>
-    </div>
+<div class="card">
+  <h3>Infdig Lab (10 digest iterations)</h3>
 
-    <br />
+  <p class="muted">
+    These scenarios intentionally create unstable digest loops so you can learn to recognize and fix them.
+  </p>
 
-    <div class="card">
-      <h3>List</h3>
-      <ul>
-        <li ng-repeat="n in namesExample | filter:filterText | orderBy:'country' track by $index">
-          {{ n.name }} - {{ n.country }}
-        </li>
-      </ul>
-      <div class="muted">
-        (Tip: <code>track by</code> helps ng-repeat stability and can reduce DOM churn.)
-      </div>
-    </div>
-
-    <br />
-
-    <div class="card">
-      <h3>Add a new name (ng-click triggers digest)</h3>
-      <div>
-        Name<br />
-        <input type="text" ng-model="newName.name" />
-      </div>
-      <div>
-        Country<br />
-        <input type="text" ng-model="newName.country" />
-      </div>
-      <button ng-click="addName()">Add name</button>
-    </div>
-
-    <br />
-
-    <div class="card">
-      <h3>Digest scenarios</h3>
-      <button ng-click="simulateAsyncInsideAngular()">$timeout (works)</button>
-      <button ng-click="simulateAsyncOutsideAngular()">setTimeout (breaks)</button>
-      <button ng-click="fixOutsideAngular()">Fix: $evalAsync</button>
-
-      <p class="muted">
-        Goal: watch how <code>filterText</code> changes and whether the UI updates.
-      </p>
-    </div>
+  <div style="margin-bottom: 8px;">
+    <button ng-click="startSelfMutatingWatch()">Start: Self-mutating $watch (BAD)</button>
+    <button ng-click="startSelfMutatingWatchFixed()">Start: Guarded watch (OK)</button>
   </div>
 
-  <div class="card" style="flex: 1;">
-    <h2>Debug Panel</h2>
+  <div style="margin-bottom: 8px;">
+    <button ng-click="toggleTemplateComputed(true)">Show computed in template</button>
+    <button ng-click="toggleTemplateComputed(false)">Hide computed</button>
+    <span class="muted">(Use this to compare <code>badComputed()</code> vs <code>goodComputed()</code>)</span>
+  </div>
 
-    <div>
-      <div><b>$$phase:</b> <code>{{ getPhase() }}</code></div>
-      <div><b>Digest count:</b> <code>{{ debug.digestCount }}</code></div>
-      <div><b>Watchers (approx):</b> <code>{{ getWatcherCount() }}</code></div>
-      <div><b>Last digest mark:</b> <code>{{ debug.lastMark }}</code></div>
-    </div>
+  <div style="margin-bottom: 8px;">
+    <button ng-click="startPingPong()">Start: Ping-pong watches (BAD)</button>
+    <button ng-click="startPingPongFixed()">Start: One-way derive (OK)</button>
+  </div>
 
-    <hr />
+  <div>
+    <button ng-click="resetLab()">Reset lab</button>
+  </div>
 
+  <hr />
+
+  <div ng-if="lab.mode === 'selfMutatingWatch'">
+    <b>Counter:</b> <code>{{ lab.counter }}</code>
     <div class="muted">
-      <p><b>How to debug quickly</b></p>
-      <ol>
-        <li>Click <b>setTimeout (breaks)</b>.</li>
-        <li>Notice: <code>filterText</code> may not update on screen.</li>
-        <li>Then click <b>Fix: $evalAsync</b>.</li>
-        <li>Observe digest count + UI change.</li>
-      </ol>
+      Bad case: watch writes to what it watches → never stabilizes → infdig.
+    </div>
+  </div>
 
+  <div ng-if="lab.mode === 'newObjectInTemplate'">
+    <div class="muted">
+      When enabled, we render a computed object in the template.
+      Bad version returns a <b>new object</b> each digest → Angular thinks it changed every time.
+    </div>
+
+    <div ng-if="lab.showComputedInTemplate">
       <p>
-        Teaching point: <code>$timeout</code> is Angular-aware; <code>setTimeout</code> is not.
+        <b>BAD:</b> <code>{{ badComputed() }}</code>
+      </p>
+      <p>
+        <b>GOOD (memoized):</b> <code>{{ goodComputed() }}</code>
       </p>
     </div>
   </div>
-</section>
+
+  <div ng-if="lab.mode === 'pingPong'">
+    <b>a:</b> <code>{{ lab.a }}</code> &nbsp;&nbsp;
+    <b>b:</b> <code>{{ lab.b }}</code>
+    <div class="muted">
+      Bad case: <code>a</code> watcher writes <code>b</code> and <code>b</code> watcher writes <code>a</code>.
+      Fix: make one the source of truth and derive the other.
+    </div>
+  </div>
+</div>
