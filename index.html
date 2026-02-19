@@ -13,14 +13,41 @@
       button { padding: 6px 10px; margin-right: 8px; }
       code { background: #f6f6f6; padding: 2px 4px; border-radius: 4px; }
       .nav a { margin-right: 10px; }
+      .digest-dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #666;
+        margin-right: 6px;
+        animation-duration: 600ms;
+        animation-timing-function: ease-out;
+        animation-iteration-count: 1;
+      }
+
+      @keyframes digestPulseA {
+        0% { background: #0a7; }
+        100% { background: #666; }
+      }
+
+      @keyframes digestPulseB {
+        0% { background: #0a7; }
+        100% { background: #666; }
+      }
     </style>
   </head>
-  <body>
+  <body ng-controller="AppShellController">
     <div class="nav card">
       <a href="#!/labs">Labs Menu</a>
       <a href="#!/labs/digest">Digest Lab</a>
       <a href="#!/labs/infdig">Infdig Lab</a>
       <a href="#!/labs/perf">Performance Lab</a>
+      <span class="muted">
+        Current: {{ debug.lastSource }}
+      </span>
+      <span class="muted">
+        Last digest src: <code>{{ debug.lastDigestSource || '(none)' }}</code>
+      </span>
     </div>
 
 
@@ -32,10 +59,11 @@
     <script src="app.js"></script>
     <script src="services/nameStore.js"></script>
     <script src="services/debugDigest.js"></script>
+    <script src="controllers/appShellController.js"></script>
     <script src="controllers/view2Controller.js"></script>
     <script src="controllers/labsMenuController.js"></script>
     <script src="controllers/digestLabController.js"></script>
     <script src="controllers/infdigLabController.js"></script>
-    <script src="controllers/prefLabController.js"></script>
+    <script src="controllers/perfLabController.js"></script>
   </body>
 </html>

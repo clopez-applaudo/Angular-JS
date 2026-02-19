@@ -45,10 +45,22 @@
 
   <div class="card" style="flex: 1;">
     <h2>Debug Panel</h2>
+    <div style="margin-bottom:8px">
+      <span class="digest-dot"
+            ng-style="{ 'animation-name': (debug.pulse % 2 === 0 ? 'digestPulseA' : 'digestPulseB') }">
+      </span>
+      <span class="muted">
+        Last digest: <code>{{ debug.lastDigestTs || 'never' }}</code>
+        <span class="muted">src:</span> <code>{{ debug.lastDigestSource || '(none)' }}</code>
+      </span>
+    </div>
     <div><b>$$phase:</b> <code>{{ getPhase() }}</code></div>
     <div><b>Digest count:</b> <code>{{ debug.digestCount }}</code></div>
     <div><b>Watchers (approx):</b> <code>{{ getWatcherCount() }}</code></div>
     <div><b>Last mark:</b> <code>{{ debug.lastMark }}</code></div>
+    <div ng-repeat="w in debug.getWarnings() track by $index" class="danger">
+      ⚠ {{ w }}
+    </div>
     <hr />
 
     <div>

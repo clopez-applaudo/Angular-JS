@@ -5,17 +5,20 @@
     .controller('PerfLabController', function ($scope, $timeout, DebugDigest) {
 
       $scope.debug = DebugDigest.get();
-      $scope.clearTimeline = function () {
-        DebugDigest.clearTimeline();
-      };
-      DebugDigest.mark("Entered Performance Lab");
+      $scope.clearTimeline = function () { DebugDigest.clearTimeline(); };
+      DebugDigest.mark("Entered Performance Lab", "route");
 
       $scope.perf = {
         itemCount: 200,
         useTrackBy: true,
         useTemplateFunction: false,
+        useOneTime: false,
         filterText: '',
         items: []
+      };
+
+      $scope.markPerf = function (msg) {
+        DebugDigest.mark(msg, "perf");
       };
 
       function buildItems(n) {
@@ -35,9 +38,7 @@
         $timeout(function () { console.timeEnd('regenerate'); }, 0);
       };
 
-      // BAD in templates: called every digest
       $scope.expensiveLabel = function (item) {
-        // intentionally wasteful (teaching only)
         var s = item.name;
         for (var i = 0; i < 2000; i++) { s = s + ''; }
         return s;

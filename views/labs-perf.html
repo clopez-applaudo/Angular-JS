@@ -19,6 +19,11 @@
           <input type="checkbox" ng-model="perf.useTemplateFunction" />
           Use expensive template function (BAD)
         </label>
+        <br />
+        <label>
+          <input type="checkbox" ng-model="perf.useOneTime" ng-change="markPerf('Toggled one-time binding: ' + perf.useOneTime)">
+          Use one-time binding (::)
+        </label>
       </div>
 
       <div style="margin-top: 8px;">
@@ -38,16 +43,30 @@
       <!-- With track by -->
       <ul ng-if="perf.useTrackBy">
         <li ng-repeat="it in perf.items | filter:perf.filterText track by it.id">
-          <span ng-if="!perf.useTemplateFunction">{{ it.name }} (g{{ it.group }})</span>
-          <span ng-if="perf.useTemplateFunction">{{ expensiveLabel(it) }} (g{{ it.group }})</span>
+          <span ng-if="!perf.useTemplateFunction">
+          <span ng-if="perf.useOneTime">{{ ::it.name }}</span>
+          <span ng-if="!perf.useOneTime">{{ it.name }}</span>
+          (g{{ it.group }})
+        </span>
+
+        <span ng-if="perf.useTemplateFunction">
+          {{ expensiveLabel(it) }} (g{{ it.group }})
+        </span>
         </li>
       </ul>
 
       <!-- Without track by -->
       <ul ng-if="!perf.useTrackBy">
         <li ng-repeat="it in perf.items | filter:perf.filterText">
-          <span ng-if="!perf.useTemplateFunction">{{ it.name }} (g{{ it.group }})</span>
-          <span ng-if="perf.useTemplateFunction">{{ expensiveLabel(it) }} (g{{ it.group }})</span>
+          <span ng-if="!perf.useTemplateFunction">
+          <span ng-if="perf.useOneTime">{{ ::it.name }}</span>
+          <span ng-if="!perf.useOneTime">{{ it.name }}</span>
+          (g{{ it.group }})
+        </span>
+
+        <span ng-if="perf.useTemplateFunction">
+          {{ expensiveLabel(it) }} (g{{ it.group }})
+        </span>
         </li>
       </ul>
 
@@ -60,10 +79,22 @@
 
   <div class="card" style="flex: 1;">
     <h2>Debug Panel</h2>
+    <div style="margin-bottom:8px">
+      <span class="digest-dot"
+            ng-style="{ 'animation-name': (debug.pulse % 2 === 0 ? 'digestPulseA' : 'digestPulseB') }">
+      </span>
+      <span class="muted">
+        Last digest: <code>{{ debug.lastDigestTs || 'never' }}</code>
+        <span class="muted">src:</span> <code>{{ debug.lastDigestSource || '(none)' }}</code>
+      </span>
+    </div>
     <div><b>$$phase:</b> <code>{{ getPhase() }}</code></div>
     <div><b>Digest count:</b> <code>{{ debug.digestCount }}</code></div>
     <div><b>Watchers (approx):</b> <code>{{ getWatcherCount() }}</code></div>
     <div><b>Last mark:</b> <code>{{ debug.lastMark }}</code></div>
+    <div ng-repeat="w in debug.getWarnings() track by $index" class="danger">
+      ⚠ {{ w }}
+    </div>
 
     <hr />
 

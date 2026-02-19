@@ -11,7 +11,13 @@
         lastMark: '(none)',
         lastPhase: null,
         lastSource: '(unknown)',
-        timeline: [] // newest first
+        timeline: [],
+        lastDigestAt: null,
+        lastDigestSource: null,
+
+        // For CSS pulse animation (toggles A/B each digest)
+        pulse: 0,
+        lastDigestTs: null
       };
 
       function nowStamp() {
@@ -45,22 +51,29 @@
         state.digestCount++;
         state.lastPhase = $rootScope.$$phase;
 
-        // record digest event
-        pushEvent('digest');
+        state.lastDigestAt = Date.now();
+        state.lastDigestTs = nowStamp();
+        state.lastDigestSource = state.lastSource || '(unknown)';
 
+        // Toggle pulse so CSS animation restarts without needing timers
+        state.pulse++;
+
+        pushEvent('digest');
         return originalDigest.apply(this, arguments);
       };
 
-      // Mark an event with optional source
-      // Usage: DebugDigest.mark('something happened', 'ng-click')
+      // Expose for console debugging
+      window.ngDebug = {
+        state: state,
+        timeline: function () { return state.timeline; }
+      };
+
       function mark(reason, source) {
         state.lastMark = reason || '(no reason)';
         if (source) state.lastSource = source;
         pushEvent('mark');
       }
 
-      // Set current source without pushing an event
-      // Usage: DebugDigest.setSource('$timeout')
       function setSource(source) {
         state.lastSource = source || '(unknown)';
       }
@@ -71,11 +84,10 @@
 
       function clearTimeline() {
         state.timeline = [];
-        // keep source, but record that it was cleared
         mark('Timeline cleared', 'debug-ui');
       }
 
-      // Count watchers recursively
+      // Count watchers recursively (dev-only; can be expensive)
       function countWatchers() {
         var count = 0;
         (function walk(scope) {
@@ -87,12 +99,29 @@
         return count;
       }
 
+      function getWarnings() {
+        var warnings = [];
+        var watchers = countWatchers();
+
+        // Thresholds for teaching app
+        if (watchers > 300) warnings.push('High watcher count: ' + watchers);
+
+        // (Optional) if you want, add more heuristics later
+
+        return warnings;
+      }
+
+      // Attach helpers onto state so templates can call debug.getWarnings()
+      state.getWarnings = getWarnings;
+      state.countWatchers = countWatchers;
+
       return {
         mark: mark,
         setSource: setSource,
         get: get,
         clearTimeline: clearTimeline,
-        countWatchers: countWatchers
+        countWatchers: countWatchers,
+        getWarnings: getWarnings
       };
     });
 
