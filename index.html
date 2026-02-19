@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html ng-app="firstModule">
+  <head>
+    <title>AngularJS Digest Debug Playground</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 16px; }
+      .row { display: flex; gap: 16px; }
+      .card { border: 1px solid #ddd; border-radius: 8px; padding: 12px; }
+      .muted { color: #666; }
+      .danger { color: #b00020; font-weight: bold; }
+      .ok { color: #0a7; font-weight: bold; }
+      input { padding: 6px; margin: 4px 0; }
+      button { padding: 6px 10px; margin-right: 8px; }
+      code { background: #f6f6f6; padding: 2px 4px; border-radius: 4px; }
+      .nav a { margin-right: 10px; }
+    </style>
+  </head>
+  <body>
+    <div class="nav card">
+      <a href="#!/">View 1</a>
+      <a href="#!/view2">View 2</a>
+      <span class="muted">| Digest Playground</span>
+    </div>
+
+    <ng-view></ng-view>
+
+    <script src="angular.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.js"></script>
+
+    <script src="app.js"></script>
+    <script src="services/nameStore.js"></script>
+    <script src="services/debugDigest.js"></script>
+    <script src="controllers/exampleController.js"></script>
+    <script src="controllers/view2Controller.js"></script>
+  </body>
+</html>

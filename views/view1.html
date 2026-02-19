@@ -1,0 +1,82 @@
+<section class="row">
+  <div class="card" style="flex: 2;">
+    <h2>View 1 — Names + Digest Scenarios</h2>
+
+    <div class="card">
+      <div><span class="muted">Filter text:</span></div>
+      <input type="text" ng-model="filterText" placeholder="Type to filter names..." />
+      <div class="muted">
+        Rendered as uppercase (binding): <b>{{ filterText | uppercase }}</b>
+      </div>
+    </div>
+
+    <br />
+
+    <div class="card">
+      <h3>List</h3>
+      <ul>
+        <li ng-repeat="n in namesExample | filter:filterText | orderBy:'country' track by $index">
+          {{ n.name }} - {{ n.country }}
+        </li>
+      </ul>
+      <div class="muted">
+        (Tip: <code>track by</code> helps ng-repeat stability and can reduce DOM churn.)
+      </div>
+    </div>
+
+    <br />
+
+    <div class="card">
+      <h3>Add a new name (ng-click triggers digest)</h3>
+      <div>
+        Name<br />
+        <input type="text" ng-model="newName.name" />
+      </div>
+      <div>
+        Country<br />
+        <input type="text" ng-model="newName.country" />
+      </div>
+      <button ng-click="addName()">Add name</button>
+    </div>
+
+    <br />
+
+    <div class="card">
+      <h3>Digest scenarios</h3>
+      <button ng-click="simulateAsyncInsideAngular()">$timeout (works)</button>
+      <button ng-click="simulateAsyncOutsideAngular()">setTimeout (breaks)</button>
+      <button ng-click="fixOutsideAngular()">Fix: $evalAsync</button>
+
+      <p class="muted">
+        Goal: watch how <code>filterText</code> changes and whether the UI updates.
+      </p>
+    </div>
+  </div>
+
+  <div class="card" style="flex: 1;">
+    <h2>Debug Panel</h2>
+
+    <div>
+      <div><b>$$phase:</b> <code>{{ getPhase() }}</code></div>
+      <div><b>Digest count:</b> <code>{{ debug.digestCount }}</code></div>
+      <div><b>Watchers (approx):</b> <code>{{ getWatcherCount() }}</code></div>
+      <div><b>Last digest mark:</b> <code>{{ debug.lastMark }}</code></div>
+    </div>
+
+    <hr />
+
+    <div class="muted">
+      <p><b>How to debug quickly</b></p>
+      <ol>
+        <li>Click <b>setTimeout (breaks)</b>.</li>
+        <li>Notice: <code>filterText</code> may not update on screen.</li>
+        <li>Then click <b>Fix: $evalAsync</b>.</li>
+        <li>Observe digest count + UI change.</li>
+      </ol>
+
+      <p>
+        Teaching point: <code>$timeout</code> is Angular-aware; <code>setTimeout</code> is not.
+      </p>
+    </div>
+  </div>
+</section>
