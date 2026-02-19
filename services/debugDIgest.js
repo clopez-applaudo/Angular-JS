@@ -4,17 +4,17 @@
   angular.module('firstModule')
     .factory('DebugDigest', function ($rootScope) {
 
-      var MAX_EVENTS = 15;
+      var MAX_EVENTS = 20;
 
       var state = {
         digestCount: 0,
         lastMark: '(none)',
         lastPhase: null,
+        lastSource: '(unknown)',
         timeline: [] // newest first
       };
 
       function nowStamp() {
-        // simple, readable timestamp
         var d = new Date();
         var hh = String(d.getHours()).padStart(2, '0');
         var mm = String(d.getMinutes()).padStart(2, '0');
@@ -26,7 +26,8 @@
       function pushEvent(type, extra) {
         state.timeline.unshift({
           ts: nowStamp(),
-          type: type,                    // 'mark' | 'digest'
+          type: type, // 'mark' | 'digest'
+          source: state.lastSource || '(unknown)',
           mark: state.lastMark,
           phase: state.lastPhase || '(none)',
           digestCount: state.digestCount,
@@ -44,16 +45,24 @@
         state.digestCount++;
         state.lastPhase = $rootScope.$$phase;
 
-        // record the digest event *before* running original
+        // record digest event
         pushEvent('digest');
 
         return originalDigest.apply(this, arguments);
       };
 
-      function mark(reason) {
+      // Mark an event with optional source
+      // Usage: DebugDigest.mark('something happened', 'ng-click')
+      function mark(reason, source) {
         state.lastMark = reason || '(no reason)';
-        // record the mark so you can see *what happened* before a digest
+        if (source) state.lastSource = source;
         pushEvent('mark');
+      }
+
+      // Set current source without pushing an event
+      // Usage: DebugDigest.setSource('$timeout')
+      function setSource(source) {
+        state.lastSource = source || '(unknown)';
       }
 
       function get() {
@@ -62,7 +71,8 @@
 
       function clearTimeline() {
         state.timeline = [];
-        mark('Timeline cleared');
+        // keep source, but record that it was cleared
+        mark('Timeline cleared', 'debug-ui');
       }
 
       // Count watchers recursively
@@ -79,6 +89,7 @@
 
       return {
         mark: mark,
+        setSource: setSource,
         get: get,
         clearTimeline: clearTimeline,
         countWatchers: countWatchers

@@ -41,7 +41,7 @@
       $scope.startSelfMutatingWatch = function () {
         $scope.resetLab();
         $scope.lab.mode = 'selfMutatingWatch';
-        DebugDigest.mark("Self-mutating $watch started (will infdig)");
+        DebugDigest.mark("Self-mutating $watch started (will infdig)", "infdig:self-watch");
 
         unwatchers.push($scope.$watch('lab.counter', function (nv) {
           $scope.lab.counter = nv + 1; // unstable on purpose
@@ -54,7 +54,7 @@
       $scope.startSelfMutatingWatchFixed = function () {
         $scope.resetLab();
         $scope.lab.mode = 'selfMutatingWatch';
-        DebugDigest.mark("Guarded watch started (stable)");
+        DebugDigest.mark("Guarded watch started (stable)", "infdig:guarded-watch");
 
         unwatchers.push($scope.$watch('lab.counter', function (nv, ov) {
           if (nv === ov) return;
@@ -83,14 +83,14 @@
       $scope.toggleTemplateComputed = function (enabled) {
         $scope.lab.mode = 'newObjectInTemplate';
         $scope.lab.showComputedInTemplate = !!enabled;
-        DebugDigest.mark("Template computed toggled");
+        DebugDigest.mark("Template computed toggled", "template");
       };
 
       // --- Mode 3: ping-pong watchers (BAD)
       $scope.startPingPong = function () {
         $scope.resetLab();
         $scope.lab.mode = 'pingPong';
-        DebugDigest.mark("Ping-pong watchers started (likely infdig)");
+        DebugDigest.mark("Ping-pong watchers started (likely infdig)", "infdig:pingpong");
 
         unwatchers.push($scope.$watch('lab.a', function (nv, ov) {
           if (nv === ov) return;
@@ -109,7 +109,7 @@
       $scope.startPingPongFixed = function () {
         $scope.resetLab();
         $scope.lab.mode = 'pingPong';
-        DebugDigest.mark("Ping-pong fixed (one-way)");
+        DebugDigest.mark("Ping-pong fixed (one-way)", "infdig:pingpong-fix");
 
         unwatchers.push($scope.$watch('lab.a', function (nv, ov) {
           if (nv === ov) return;

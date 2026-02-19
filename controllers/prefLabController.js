@@ -31,7 +31,7 @@
       $scope.regenerate = function () {
         console.time('regenerate');
         $scope.perf.items = buildItems($scope.perf.itemCount);
-        DebugDigest.mark("Regenerated list");
+        DebugDigest.mark("Regenerated list", "perf:regenerate");
         $timeout(function () { console.timeEnd('regenerate'); }, 0);
       };
 
