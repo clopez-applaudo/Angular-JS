@@ -1,0 +1,12 @@
+<div class="card muted">
+  <b>AngularJS Digest — Golden Rules</b>
+  <ul>
+    <li>Angular updates the UI only during a <code>$digest</code>.</li>
+    <li><code>ng-click</code>, <code>$timeout</code>, <code>$http</code> trigger digest automatically.</li>
+    <li>Native APIs (<code>setTimeout</code>, DOM events, SDK callbacks) do NOT.</li>
+    <li>If UI doesn't update → you are probably outside Angular.</li>
+    <li>Prefer <code>$evalAsync</code> over manual <code>$apply()</code>.</li>
+    <li>Never mutate the value you are watching.</li>
+    <li>Avoid functions in templates unless cached.</li>
+  </ul>
+</div>
