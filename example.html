@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html ng-app="firstModule">
+  <head>
+    <title>Example Angular JS</title>
+  </head>
+  <body>
+    <ng-view></ng-view>
+
+    <script src="angular.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.js"></script>
+
+    <script>
+      var demoApp = angular.module('firstModule', ['ngRoute']);
+
+      demoApp.config(function ($routeProvider) {
+        $routeProvider.when('/', 
+        {
+          controller: 'ExampleController',
+          templateUrl: 'view1.html'
+        })
+        .when('view2', 
+        {
+          controller: 'ExampleController',
+          templateUrl: 'view2.html'
+        })
+        .otherwise({ redirectTo: '/' });
+      });
+
+      demoApp.controller('ExampleController', function ($scope) {
+        $scope.namesExample=[
+          { name: 'John', country: 'US'},
+          { name: 'Carlos', country: 'ES'},
+          { name: 'Roberto', country: 'GER'},
+          { name: 'Ana', country: 'AUS'},
+          { name: 'Maria', country: 'EU'}
+        ];
+
+        $scope.addName = function () {
+          $scope.namesExample.push(
+            {
+              name: $scope.newName.name,
+              country: $scope.newName.country
+            }
+          );
+
+        }
+      });
+    </script>
+  </body>
+</html>
