@@ -11,6 +11,9 @@
 
       // Debug panel
       $scope.debug = DebugDigest.get();
+      $scope.clearTimeline = function () {
+        DebugDigest.clearTimeline();
+      };
       DebugDigest.mark("Entered Digest Lab");
 
       $scope.$watch('filterText', function (nv, ov) {

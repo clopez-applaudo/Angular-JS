@@ -6,6 +6,9 @@
 
       $scope.namesExample = NameStore.all();
       $scope.debug = DebugDigest.get();
+      $scope.clearTimeline = function () {
+        DebugDigest.clearTimeline();
+      };
       DebugDigest.mark("Entered Infdig Lab");
 
       $scope.lab = {

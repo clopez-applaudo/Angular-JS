@@ -47,5 +47,25 @@
     <div><b>Digest count:</b> <code>{{ debug.digestCount }}</code></div>
     <div><b>Watchers (approx):</b> <code>{{ getWatcherCount() }}</code></div>
     <div><b>Last mark:</b> <code>{{ debug.lastMark }}</code></div>
+    <hr />
+
+    <div>
+      <button ng-click="clearTimeline()">Clear timeline</button>
+    </div>
+
+    <p class="muted" style="margin-top: 8px;">
+      <b>Digest timeline (newest first)</b>
+    </p>
+
+    <ul style="padding-left: 18px;">
+      <li ng-repeat="e in debug.timeline track by $index">
+        <code>{{ e.ts }}</code>
+        <span class="muted">#{{ e.digestCount }}</span>
+        <b>{{ e.type }}</b>
+        <span class="muted">phase:</span> <code>{{ e.phase }}</code>
+        <span class="muted">mark:</span> <code>{{ e.mark }}</code>
+      </li>
+    </ul>
+
   </div>
 </section>
