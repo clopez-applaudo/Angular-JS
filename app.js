@@ -20,6 +20,10 @@
           controller: 'PerfLabController',
           templateUrl: 'views/labs-perf.html'
         })
+        .when('/labs/scope', {
+          controller: 'ScopeLabController',
+          templateUrl: 'views/labs-scope.html'
+        })
         .otherwise({ redirectTo: '/labs' });
     });
 

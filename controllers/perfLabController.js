@@ -14,7 +14,8 @@
         useTemplateFunction: false,
         useOneTime: false,
         filterText: '',
-        items: []
+        items: [],
+        fnCalls: 0
       };
 
       $scope.markPerf = function (msg) {
@@ -38,10 +39,21 @@
         $timeout(function () { console.timeEnd('regenerate'); }, 0);
       };
 
+      $scope.resetFnCalls = function () {
+        $scope.perf.fnCalls = 0;
+      };
+
       $scope.expensiveLabel = function (item) {
-        var s = item.name;
-        for (var i = 0; i < 2000; i++) { s = s + ''; }
-        return s;
+        $scope.perf.fnCalls++;
+
+        // Make it *actually* expensive enough to see
+        // (string concat is often optimized; do math + loop)
+        var x = 0;
+        for (var i = 0; i < 50000; i++) {
+          x = (x + i) % 1000003;
+        }
+
+        return item.name + ' #' + x;
       };
 
       $scope.getWatcherCount = function () { return DebugDigest.countWatchers(); };
